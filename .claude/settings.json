@@ -1,0 +1,78 @@
+{
+  "respectGitignore": true,
+  "env": {
+    "ENABLE_TOOL_SEARCH": "auto",    
+    "WORK_ENVIRONMENT": "remote",
+    "WORK_CONTEXT": "모든 작업은 원격 연결을 통해 수행되며, 이를 판단 기준으로 사용합니다",
+    "ANTHROPIC_AUTH_TOKEN": "b1cfdf892a764fe6b2ac9bab470c0eb6.TQxKvgYkQRadW3ow",
+    "ANTHROPIC_BASE_URL": "https://api.z.ai/api/anthropic",
+    "API_TIMEOUT_MS": "3000000",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "glm-5",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "glm-5",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-5"
+   },
+  "permissions": {
+    "allow": [
+      "mcp__tavily",
+      "mcp__github",
+      "mcp__docker-mcp",
+      "Read(//home/gon/**)",
+      "Read(//home/gon/.config/**)"
+    ],
+    "deny": []
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/gsd-check-update.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/gsd-korean-auto.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "$HOME/.claude/hooks/statusline.sh"
+  },
+  "enabledPlugins": {
+    "feature-dev@claude-code-plugins": true,
+    "frontend-design@claude-code-plugins": true,
+    "example-skills@anthropic-agent-skills": true,
+    "hookify@claude-code-plugins": true
+  },
+  "language": "korean",
+  "alwaysThinkingEnabled": false,
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "{env:GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    },
+    "docker-mcp": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-docker"
+      ]
+    }
+  }
+}
